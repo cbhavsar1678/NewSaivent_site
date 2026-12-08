@@ -1,0 +1,6 @@
+{
+  "name": "Saiven Realty",
+  "description": "Boutique real estate consultancy and luxury property portal for Gandhinagar, GIFT City, and the Ahmedabad corridor. Explore residences, villas, commercial towers, rentals, and NA plots.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
