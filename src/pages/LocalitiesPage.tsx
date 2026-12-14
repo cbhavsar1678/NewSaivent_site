@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
 import type { PageRoute } from '../types';
 import { LOCALITY_CLUSTERS, MICRO_MARKETS } from '../data/portalData';
+import { HeroBanner } from '../components/HeroBanner';
 
 interface LocalitiesPageProps {
   onNavigate: (route: PageRoute, localityFilter?: string) => void;
@@ -18,21 +19,14 @@ export function LocalitiesPage({ onNavigate }: LocalitiesPageProps) {
       : MICRO_MARKETS.filter((m) => m.cluster === cluster);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 pb-20">
-      {/* Hero (Exact from saiven_realty_homepage.html Local Market Context) */}
-      <section className="pt-14 pb-10 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-          Local Market Context
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-stone-900 leading-[1.12] mb-5">
-          How Do Key Localities Compare Across Gandhinagar, GIFT City &amp; the
-          Corridor?
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed">
-          Compare cluster characteristics before selecting sites, then browse
-          Buy and Rent links across all 11 micro-markets.
-        </p>
-      </section>
+    <div>
+      <HeroBanner
+        badge="Local Market Context"
+        title="How Do Key Localities Compare Across Gandhinagar, GIFT City & the Corridor?"
+        subtitle="Compare cluster characteristics before selecting sites, then browse Buy and Rent links across all 11 micro-markets."
+      />
+
+      <div className="max-w-[1200px] mx-auto px-6 pt-10 pb-20">
 
       {/* Three Cluster Comparison Cards (Verbatim from saiven_realty_homepage.html) */}
       <section
@@ -135,6 +129,7 @@ export function LocalitiesPage({ onNavigate }: LocalitiesPageProps) {
           </article>
         ))}
       </section>
+      </div>
     </div>
   );
 }

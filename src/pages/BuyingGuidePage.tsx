@@ -6,6 +6,7 @@ import {
 } from '../data/portalData';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { GujaratCalculator } from '../components/GujaratCalculator';
+import { HeroBanner } from '../components/HeroBanner';
 
 interface BuyingGuidePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -17,19 +18,14 @@ export function BuyingGuidePage({
   onOpenModal,
 }: BuyingGuidePageProps) {
   return (
-    <div className="max-w-[1100px] mx-auto px-6">
-      {/* Hero */}
-      <section className="pt-14 pb-12 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-          Due Diligence &amp; Acquisition Blueprint
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-stone-900 leading-[1.12] mb-5">
-          Home Buying Guide for Gandhinagar, GIFT City &amp; Corridor
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed">
-          Acquiring real estate in Gujarat involves critical statutory, legal, and financial checks. This authoritative guide outlines the step-by-step framework to navigate Gujarat RERA, title chains, carpet area calculations, and stamp duty.
-        </p>
-      </section>
+    <div>
+      <HeroBanner
+        badge="Due Diligence & Acquisition Blueprint"
+        title="Home Buying Guide for Gandhinagar, GIFT City & Corridor"
+        subtitle="Acquiring real estate in Gujarat involves critical statutory, legal, and financial checks. This authoritative guide outlines the step-by-step framework to navigate Gujarat RERA, title chains, carpet area calculations, and stamp duty."
+      />
+
+      <div className="max-w-[1100px] mx-auto px-6 pt-10 pb-20">
 
       {/* 6-Step Acquisition Framework */}
       <section className="space-y-5 mb-16">
@@ -165,6 +161,7 @@ export function BuyingGuidePage({
           Consult an Advisor Today
         </button>
       </section>
+      </div>
     </div>
   );
 }

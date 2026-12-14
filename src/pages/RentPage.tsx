@@ -8,6 +8,7 @@ import {
 } from '../data/portalData';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { HeroBanner } from '../components/HeroBanner';
 
 interface RentPageProps {
   initialLocality?: string;
@@ -99,21 +100,15 @@ export function RentPage({
   };
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6">
-      {/* Hero */}
-      <section className="pt-14 pb-10 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-          Leasing &amp; Tenant Advisory
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-stone-900 leading-[1.12] mb-5">
-          Rental Homes &amp; Commercial Spaces in Gandhinagar &amp; GIFT City
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed">
-          Explore verified residential apartments, executive corporate rentals, and prime commercial workspaces across Kudasan, GIFT City, Randesan, Sargasan, PDPU, and the Gandhinagar–Ahmedabad corridor.
-        </p>
-      </section>
+    <div>
+      <HeroBanner
+        badge="Leasing & Tenant Advisory"
+        title="Rental Homes & Commercial Spaces in Gandhinagar & GIFT City"
+        subtitle="Explore verified residential apartments, executive corporate rentals, and prime commercial workspaces across Kudasan, GIFT City, Randesan, Sargasan, PDPU, and the Gandhinagar–Ahmedabad corridor."
+      />
 
-      {/* Filter Bar */}
+      <div className="max-w-[1200px] mx-auto px-6 pt-10 pb-20">
+        {/* Filter Bar */}
       <section
         aria-label="Property Rental Filters"
         className="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm mb-14"
@@ -487,6 +482,7 @@ export function RentPage({
         subtitle="Practical answers for tenants, corporate seekers, and landlords in Gandhinagar & GIFT City."
         items={RENT_FAQS}
       />
+      </div>
     </div>
   );
 }

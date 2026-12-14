@@ -82,93 +82,48 @@ export function HomePage({
 
   return (
     <div>
-      {/* 1. LIGHT EDITORIAL ARCHITECTURAL HERO & INTERACTIVE SEARCH CONSOLE */}
-      <section className="bg-gradient-to-b from-[#FAF8F5] via-[#F7F3EC] to-[#FAF8F5] border-b border-stone-200 pt-10 pb-14 sm:pt-16 sm:pb-20">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-7 flex flex-col justify-center">
-              <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-                Established {COMPANY_INFO.founded} · Gandhinagar, GIFT City
-                &amp; Ahmedabad Corridor
-              </p>
+      {/* Housing.com Inspired Immersive Architectural Hero & Search Console */}
+      <section className="relative w-full bg-stone-950 py-16 lg:py-24 px-6 overflow-hidden border-b border-stone-800">
+        {/* Background Architectural Skyline with Luxury Gradient Scrim */}
+        <div className="absolute inset-0 z-0">
+          <ImageWithFallback
+            src={BRAND_ASSETS.heroSkyline}
+            alt="GIFT City and Gandhinagar Real Estate Skyline"
+            className="w-full h-full object-cover opacity-40 scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/70 to-stone-950/40" />
+        </div>
 
-              <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[56px] font-semibold text-stone-900 leading-[1.1] tracking-tight">
-                Real Estate in Gandhinagar &amp; GIFT City: Homes, Plots &amp;
-                Advisory
-              </h1>
-
-              <p className="mt-5 text-base text-stone-600 leading-relaxed max-w-2xl">
-                Saiven Realty helps buyers, sellers, tenants, landowners, and
-                investors evaluate residential, commercial, and plotted options
-                across Gandhinagar, GIFT City, and the Ahmedabad corridor with
-                clear local context and practical due diligence.
-              </p>
-
-              {/* Primary & Secondary CTAs */}
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/buy')}
-                  className="px-6 py-3.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold tracking-[0.14em] uppercase shadow-sm transition-colors cursor-pointer"
-                >
-                  Explore Properties
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/contact')}
-                  className="px-6 py-3.5 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer"
-                >
-                  Talk to Our Team
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('property')}
-                  className="px-4 py-3 text-xs font-semibold tracking-[0.1em] uppercase text-amber-800 hover:text-amber-950 transition-colors cursor-pointer"
-                >
-                  Post Property →
-                </button>
-              </div>
-            </div>
-
-            {/* Right Architectural Feature Frame */}
-            <div className="lg:col-span-5">
-              <div className="relative h-[300px] sm:h-[360px] lg:h-full rounded-2xl overflow-hidden border border-stone-200 shadow-md bg-stone-100">
-                <ImageWithFallback
-                  src={BRAND_ASSETS.heroSkyline}
-                  alt="GIFT City and Gandhinagar Luxury Real Estate Skyline"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-amber-200">
-                    Kudasan · GIFT City · Randesan
-                  </p>
-                  <p className="font-serif-display text-2xl font-medium mt-0.5">
-                    Curated Residences &amp; Corporate Towers
-                  </p>
-                </div>
-              </div>
-            </div>
+        <div className="max-w-[1100px] mx-auto relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <p className="text-xs font-bold tracking-[0.25em] uppercase text-amber-300 mb-3">
+              Established {COMPANY_INFO.founded} · Gandhinagar, GIFT City &amp; Ahmedabad Corridor
+            </p>
+            <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[60px] font-semibold text-white leading-[1.1] tracking-tight mb-4">
+              Find Your Dream Property in Gandhinagar &amp; GIFT City
+            </h1>
+            <p className="text-sm sm:text-base text-stone-300 leading-relaxed">
+              Explore verified residential sky residences, private courtyard villas, corporate workspaces, and prime land parcels with transparent local advisory.
+            </p>
           </div>
 
-          {/* Interactive Search Bar (Full-Width Crisp White Card) */}
+          {/* Housing.com Style Search Console Card */}
           <form
             onSubmit={handleSearchSubmit}
-            className="mt-10 bg-white border border-stone-200 rounded-2xl p-4 sm:p-6 shadow-md"
+            className="bg-white rounded-2xl p-4 sm:p-7 shadow-2xl border border-stone-200"
           >
             {/* Intent Tabs */}
             <div
               role="tablist"
               aria-label="Property search intent"
-              className="flex flex-wrap gap-2 mb-5"
+              className="flex flex-wrap gap-2 pb-4 mb-5 border-b border-stone-200"
             >
               {(
                 [
                   { id: 'buy', label: 'Buy' },
                   { id: 'rent', label: 'Rent' },
                   { id: 'commercial', label: 'Commercial' },
-                  { id: 'plots', label: 'Plots' },
+                  { id: 'plots', label: 'Plots / Land' },
                 ] as { id: SearchIntent; label: string }[]
               ).map((tab) => {
                 const active = intent === tab.id;
@@ -179,9 +134,9 @@ export function HomePage({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setIntent(tab.id)}
-                    className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-[0.08em] uppercase transition-colors cursor-pointer ${
+                    className={`px-5 py-2.5 rounded-xl text-xs font-bold tracking-[0.1em] uppercase transition-all cursor-pointer ${
                       active
-                        ? 'bg-stone-900 text-amber-100'
+                        ? 'bg-amber-700 text-white shadow-sm'
                         : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
                     }`}
                   >
@@ -197,17 +152,15 @@ export function HomePage({
                   htmlFor="home-locality"
                   className="block text-xs font-bold tracking-[0.1em] uppercase text-stone-500 mb-1.5"
                 >
-                  Micro-Market
+                  Micro-Market / Locality
                 </label>
                 <select
                   id="home-locality"
                   value={selectedLocality}
                   onChange={(e) => setSelectedLocality(e.target.value)}
-                  className="w-full rounded-xl bg-[#FAF8F5] border border-stone-300 px-4 py-3 text-sm font-medium text-stone-900 focus:border-amber-700 focus:outline-none"
+                  className="w-full rounded-xl bg-stone-50 border border-stone-300 px-4 py-3 text-sm font-medium text-stone-900 focus:border-amber-700 focus:bg-white focus:outline-none"
                 >
-                  <option value="">
-                    All Gandhinagar &amp; GIFT City Areas
-                  </option>
+                  <option value="">All Gandhinagar &amp; GIFT City Areas</option>
                   {MICRO_MARKETS.map((loc) => (
                     <option key={loc.name} value={loc.name}>
                       {loc.name}
@@ -221,7 +174,7 @@ export function HomePage({
                   htmlFor="home-keyword"
                   className="block text-xs font-bold tracking-[0.1em] uppercase text-stone-500 mb-1.5"
                 >
-                  Search
+                  Project / Property Keyword
                 </label>
                 <div className="relative">
                   <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -230,8 +183,8 @@ export function HomePage({
                     type="text"
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
-                    placeholder="Search by locality, project or property name…"
-                    className="w-full rounded-xl bg-[#FAF8F5] border border-stone-300 pl-10 pr-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-700 focus:outline-none"
+                    placeholder="Search by project name, builder, or features…"
+                    className="w-full rounded-xl bg-stone-50 border border-stone-300 pl-10 pr-4 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-700 focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -239,9 +192,10 @@ export function HomePage({
               <div className="md:col-span-3">
                 <button
                   type="submit"
-                  className="w-full py-3 px-6 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold tracking-[0.14em] uppercase shadow-sm transition-colors cursor-pointer"
+                  className="w-full py-3 px-6 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold tracking-[0.14em] uppercase shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2"
                 >
-                  Search Options
+                  <Search className="w-4 h-4" />
+                  Search
                 </button>
               </div>
             </div>
@@ -275,12 +229,12 @@ export function HomePage({
             {TRACK_RECORD_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="bg-white border border-stone-200 rounded-xl px-5 py-4 text-center shadow-xs"
+                className="bg-stone-900/80 backdrop-blur-sm border border-stone-800 rounded-xl px-5 py-4 text-center shadow-xs"
               >
-                <p className="font-serif-display text-3xl sm:text-4xl font-semibold text-amber-800 tabular-nums">
+                <p className="font-serif-display text-3xl sm:text-4xl font-semibold text-amber-300 tabular-nums">
                   {stat.value}
                 </p>
-                <p className="mt-1 text-[11px] font-semibold tracking-[0.08em] uppercase text-stone-500">
+                <p className="mt-1 text-[11px] font-semibold tracking-[0.08em] uppercase text-stone-300">
                   {stat.label}
                 </p>
               </div>
@@ -290,138 +244,126 @@ export function HomePage({
       </section>
 
       <div className="max-w-[1200px] mx-auto px-6">
-        {/* 2. CORE PORTFOLIOS (Matched to attached screenshot layout & content) */}
-        <section aria-labelledby="core-portfolios-heading" className="py-16">
+        {/* 2. VISUAL PORTFOLIO (GallerySection) */}
+        <div className="pt-6">
+          <GallerySection onOpenModal={onOpenModal} />
+        </div>
+
+        {/* 3. HIGHLIGHT PROPERTY SECTION */}
+        <section aria-labelledby="highlight-prop-heading" className="py-16">
           <div className="max-w-3xl mb-10">
-            <p className="text-xs font-bold tracking-[0.18em] uppercase text-amber-800">
-              Core Portfolios
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-2">
+              Featured Marquee Development
             </p>
             <h2
-              id="core-portfolios-heading"
-              className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] font-semibold text-stone-900 mt-2 leading-tight text-balance"
+              id="highlight-prop-heading"
+              className="font-serif-display text-3xl sm:text-4xl font-semibold text-stone-900"
             >
-              Which Property Segment Fits Your Goal in Gandhinagar &amp; GIFT
-              City?
+              Highlight Property: The Horizon Sky Residences
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
-              Explore residential homes, rentals, and project/plot options
-              tailored to family living, workplace proximity, and
-              medium-to-long-term holding horizons.
+            <p className="mt-2.5 text-sm sm:text-base text-stone-600 leading-relaxed">
+              Experience signature Gandhinagar luxury living with panoramic sky
+              decks, intelligent architectural planning, and immediate proximity
+              to GIFT City IFSC.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Card 1: Buy */}
-            <article className="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between hover:border-amber-700/40 transition-colors">
-              <div>
-                <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 mb-4">
-                  Residential &amp; Plots
+          <div className="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-7 relative min-h-[300px] lg:h-full bg-stone-100">
+              <ImageWithFallback
+                src={BRAND_ASSETS.skyResidences}
+                alt="The Horizon Sky Residences Highlight Property"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                <span className="px-3 py-1 rounded-lg bg-stone-900/90 text-amber-200 text-xs font-bold tracking-[0.1em] uppercase">
+                  GujRERA Registered
                 </span>
-                <h3 className="text-xl font-bold text-stone-900">
-                  Buy Homes, Villas &amp; Plots
-                </h3>
-                <p className="mt-3 text-sm text-stone-600 leading-relaxed">
-                  Compare 3 and 4 BHK apartments, residences, villas, and
-                  residential plots across Kudasan, Randesan, Sargasan, Raysan,
-                  and Koba based on usable carpet area, road access, and
-                  neighborhood maturity.
+                <span className="px-3 py-1 rounded-lg bg-amber-700 text-white text-xs font-bold tracking-[0.1em] uppercase">
+                  Featured Listing
+                </span>
+              </div>
+            </div>
+            <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
+              <div>
+                <p className="text-xs font-bold tracking-[0.14em] uppercase text-amber-800 mb-1.5">
+                  GIFT City Road · Raysan · 4 BHK Ultra-Luxury
                 </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/buy')}
-                  className="text-sm font-semibold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 transition-colors cursor-pointer"
-                >
-                  Explore Buy Options <span aria-hidden="true">→</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/buying-guide')}
-                  className="text-xs font-medium text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
-                >
-                  Buying Guide
-                </button>
-              </div>
-            </article>
+                <h3 className="font-serif-display text-3xl font-semibold text-stone-900 mb-3">
+                  The Horizon Sky Residences
+                </h3>
+                <p className="text-sm text-stone-600 leading-relaxed mb-6">
+                  Ultra-luxury 4 BHK apartments featuring continuous wraparound
+                  sky decks, VRV central climate control, automated high-speed
+                  elevators, and direct transit access toward GIFT City.
+                </p>
 
-            {/* Card 2: Rent */}
-            <article className="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between hover:border-amber-700/40 transition-colors">
-              <div>
-                <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 mb-4">
-                  Leasing &amp; Rentals
-                </span>
-                <h3 className="text-xl font-bold text-stone-900">
-                  Rent Homes &amp; Workspaces
-                </h3>
-                <p className="mt-3 text-sm text-stone-600 leading-relaxed">
-                  Find apartments and rental options suited to professionals,
-                  families, and students around GIFT City, PDPU, GNLU, Kudasan,
-                  and Sargasan, with clear attention to lease terms, deposits,
-                  and commute routes.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/rent')}
-                  className="text-sm font-semibold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 transition-colors cursor-pointer"
-                >
-                  Explore Rental Options <span aria-hidden="true">→</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('requirement')}
-                  className="text-xs font-medium text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
-                >
-                  Share Requirement
-                </button>
-              </div>
-            </article>
+                <div className="grid grid-cols-2 gap-3 pb-6 border-b border-stone-100 text-xs">
+                  <div className="p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+                    <span className="text-stone-500 uppercase tracking-[0.08em] font-semibold block">
+                      RERA Carpet
+                    </span>
+                    <strong className="text-stone-900 text-sm mt-0.5 block tabular-nums">
+                      2,450 sq.ft
+                    </strong>
+                  </div>
+                  <div className="p-3 rounded-xl bg-[#FAF8F5] border border-stone-200/80">
+                    <span className="text-stone-500 uppercase tracking-[0.08em] font-semibold block">
+                      Possession
+                    </span>
+                    <strong className="text-stone-900 text-sm mt-0.5 block tabular-nums">
+                      Q4 2027
+                    </strong>
+                  </div>
+                </div>
 
-            {/* Card 3: Portfolio & New Projects */}
-            <article className="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between hover:border-amber-700/40 transition-colors">
-              <div>
-                <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 mb-4">
-                  Projects &amp; Track Record
-                </span>
-                <h3 className="text-xl font-bold text-stone-900">
-                  New Projects &amp; Portfolio
-                </h3>
-                <p className="mt-3 text-sm text-stone-600 leading-relaxed">
-                  Review selected developments, listed inventory (
-                  <strong className="font-semibold text-stone-900">
-                    250+ active listings
-                  </strong>
-                  ), and completed project history (
-                  <strong className="font-semibold text-stone-900">
-                    18 completed projects
-                  </strong>
-                  ) across Gandhinagar and the corridor.
-                </p>
+                <div className="mt-5">
+                  <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-stone-500">
+                    Indicative Investment
+                  </p>
+                  <p className="text-2xl font-bold text-stone-900 tabular-nums mt-0.5">
+                    ₹2.45 Cr onwards
+                  </p>
+                </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+
+              <div className="mt-8 pt-5 border-t border-stone-100 space-y-2.5">
                 <button
                   type="button"
                   onClick={() => onNavigate('/portfolio')}
-                  className="text-sm font-semibold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 transition-colors cursor-pointer"
+                  className="w-full py-3 px-5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-100 text-xs font-bold tracking-[0.12em] uppercase transition-colors cursor-pointer"
                 >
-                  View Portfolio <span aria-hidden="true">→</span>
+                  View Full Project Dossier
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('property')}
-                  className="text-xs font-medium text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
-                >
-                  List Property
-                </button>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenModal(
+                        'visit',
+                        'The Horizon Sky Residences, Raysan'
+                      )
+                    }
+                    className="py-2.5 px-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-100 text-stone-800 text-xs font-semibold tracking-[0.08em] uppercase transition-colors cursor-pointer"
+                  >
+                    Schedule Visit
+                  </button>
+                  <a
+                    href={buildWhatsAppUrl(
+                      'Hello Saiven Realty, I am interested in "The Horizon Sky Residences" highlight property. Please share current availability and official documentation details.'
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold tracking-[0.08em] uppercase inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    WhatsApp
+                  </a>
+                </div>
               </div>
-            </article>
+            </div>
           </div>
         </section>
-
-        {/* 3. ARCHITECTURAL IMAGE GALLERY & LIGHTBOX */}
-        <GallerySection onOpenModal={onOpenModal} />
       </div>
 
       {/* 4. LOCAL MARKET CONTEXT & 11-LOCALITY DIRECTORY (Exact from saiven_realty_homepage.html) */}
@@ -567,7 +509,137 @@ export function HomePage({
       </section>
 
       <div className="max-w-[1200px] mx-auto px-6">
-        {/* 5. BUYER DUE DILIGENCE & COMMON MISTAKES (Exact from saiven_realty_homepage.html) */}
+        {/* 5. CORE PORTFOLIOS (Matched to attached screenshot layout & content) */}
+        <section aria-labelledby="core-portfolios-heading" className="py-16">
+          <div className="max-w-3xl mb-10">
+            <p className="text-xs font-bold tracking-[0.18em] uppercase text-amber-800">
+              Core Portfolios
+            </p>
+            <h2
+              id="core-portfolios-heading"
+              className="font-serif-display text-3xl sm:text-4xl lg:text-[42px] font-semibold text-stone-900 mt-2 leading-tight text-balance"
+            >
+              Which Property Segment Fits Your Goal in Gandhinagar &amp; GIFT
+              City?
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+              Explore residential homes, rentals, and project/plot options
+              tailored to family living, workplace proximity, and
+              medium-to-long-term holding horizons.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Card 1: Buy */}
+            <article className="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between hover:border-amber-700/40 transition-colors">
+              <div>
+                <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 mb-4">
+                  Residential &amp; Plots
+                </span>
+                <h3 className="text-xl font-bold text-stone-900">
+                  Buy Homes, Villas &amp; Plots
+                </h3>
+                <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+                  Compare 3 and 4 BHK apartments, residences, villas, and
+                  residential plots across Kudasan, Randesan, Sargasan, Raysan,
+                  and Koba based on usable carpet area, road access, and
+                  neighborhood maturity.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/buy')}
+                  className="text-sm font-semibold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 transition-colors cursor-pointer"
+                >
+                  Explore Buy Options <span aria-hidden="true">→</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/buying-guide')}
+                  className="text-xs font-medium text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
+                >
+                  Buying Guide
+                </button>
+              </div>
+            </article>
+
+            {/* Card 2: Rent */}
+            <article className="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between hover:border-amber-700/40 transition-colors">
+              <div>
+                <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 mb-4">
+                  Leasing &amp; Rentals
+                </span>
+                <h3 className="text-xl font-bold text-stone-900">
+                  Rent Homes &amp; Workspaces
+                </h3>
+                <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+                  Find apartments and rental options suited to professionals,
+                  families, and students around GIFT City, PDPU, GNLU, Kudasan,
+                  and Sargasan, with clear attention to lease terms, deposits,
+                  and commute routes.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/rent')}
+                  className="text-sm font-semibold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 transition-colors cursor-pointer"
+                >
+                  Explore Rental Options <span aria-hidden="true">→</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenModal('requirement')}
+                  className="text-xs font-medium text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
+                >
+                  Share Requirement
+                </button>
+              </div>
+            </article>
+
+            {/* Card 3: Portfolio & New Projects */}
+            <article className="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-7 shadow-sm flex flex-col justify-between hover:border-amber-700/40 transition-colors">
+              <div>
+                <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 mb-4">
+                  Projects &amp; Track Record
+                </span>
+                <h3 className="text-xl font-bold text-stone-900">
+                  New Projects &amp; Portfolio
+                </h3>
+                <p className="mt-3 text-sm text-stone-600 leading-relaxed">
+                  Review selected developments, listed inventory (
+                  <strong className="font-semibold text-stone-900">
+                    250+ active listings
+                  </strong>
+                  ), and completed project history (
+                  <strong className="font-semibold text-stone-900">
+                    18 completed projects
+                  </strong>
+                  ) across Gandhinagar and the corridor.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/portfolio')}
+                  className="text-sm font-semibold text-amber-800 hover:text-amber-950 inline-flex items-center gap-1 transition-colors cursor-pointer"
+                >
+                  View Portfolio <span aria-hidden="true">→</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenModal('property')}
+                  className="text-xs font-medium text-stone-500 hover:text-stone-900 transition-colors cursor-pointer"
+                >
+                  List Property
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        {/* 6. BUYER DUE DILIGENCE & COMMON MISTAKES (Exact from saiven_realty_homepage.html) */}
         <section aria-labelledby="diligence-heading" className="py-16">
           <div className="max-w-3xl mb-10">
             <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-2">
@@ -671,7 +743,7 @@ export function HomePage({
           </div>
         </section>
 
-        {/* 5B. CLIENT TESTIMONIALS */}
+        {/* 6B. CLIENT TESTIMONIALS */}
         <section
           aria-labelledby="testimonials-heading"
           className="py-16 border-t border-stone-200"
@@ -736,7 +808,7 @@ export function HomePage({
           </div>
         </section>
 
-        {/* 5C. BLOG & ADVISORY BRIEFINGS PREVIEW */}
+        {/* 6C. BLOG & ADVISORY BRIEFINGS PREVIEW */}
         <section
           aria-labelledby="home-blogs-heading"
           className="py-16 border-t border-stone-200"
@@ -819,7 +891,7 @@ export function HomePage({
         </section>
       </div>
 
-      {/* 6. HOW SAIVEN REALTY CAN HELP (Exact from saiven_realty_homepage.html + WhatsApp & Calculator) */}
+      {/* 7. HOW SAIVEN REALTY CAN HELP (Exact from saiven_realty_homepage.html + WhatsApp & Calculator) */}
       <section
         aria-labelledby="help-heading"
         className="py-16 bg-stone-900 text-stone-100"
@@ -898,7 +970,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 7. FAQ ACCORDION (Exact from saiven_realty_homepage.html) */}
+      {/* 8. FAQ ACCORDION (Exact from saiven_realty_homepage.html) */}
       <div className="max-w-[1200px] mx-auto px-6">
         <FaqAccordion
           title="Frequently Asked Questions on Gandhinagar & GIFT City Real Estate"

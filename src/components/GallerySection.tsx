@@ -60,7 +60,7 @@ export function GallerySection({
   return (
     <section
       aria-labelledby="gallery-heading"
-      className="py-16 border-t border-stone-200"
+      className="py-16"
     >
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div className="max-w-2xl">

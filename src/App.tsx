@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import type {
   ModalMode,
   PageRoute,
@@ -26,6 +27,7 @@ import { FaqPage } from './pages/FaqPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
 
 const VALID_ROUTES: PageRoute[] = [
   '/',
@@ -179,72 +181,84 @@ export default function App() {
       />
 
       <main className={`flex-1 ${compareList.length > 0 ? 'pb-16' : ''}`}>
-        {route === '/' && (
-          <HomePage
-            onNavigate={handleNavigate}
-            onOpenModal={handleOpenModal}
-            onOpenBlog={(slug) => handleSelectBlog(slug)}
-          />
-        )}
-        {route === '/buy' && (
-          <BuyPage
-            initialLocality={localityFilter || 'All'}
-            initialType={typeFilter || 'All'}
-            initialQuery={searchQuery}
-            shortlist={shortlist}
-            compareIds={compareIds}
-            onToggleShortlist={handleToggleShortlist}
-            onToggleCompare={handleToggleCompare}
-            onOpenDossier={setActiveDossier}
-            onOpenModal={handleOpenModal}
-            onNavigate={(next) => handleNavigate(next)}
-          />
-        )}
-        {route === '/rent' && (
-          <RentPage
-            initialLocality={localityFilter}
-            shortlist={shortlist}
-            compareIds={compareIds}
-            onToggleShortlist={handleToggleShortlist}
-            onToggleCompare={handleToggleCompare}
-            onOpenDossier={setActiveDossier}
-            onOpenModal={handleOpenModal}
-          />
-        )}
-        {route === '/portfolio' && (
-          <PortfolioPage
-            initialCategory={typeFilter}
-            shortlist={shortlist}
-            compareIds={compareIds}
-            onToggleShortlist={handleToggleShortlist}
-            onToggleCompare={handleToggleCompare}
-            onOpenDossier={setActiveDossier}
-            onOpenModal={handleOpenModal}
-          />
-        )}
-        {route === '/buying-guide' && (
-          <BuyingGuidePage
-            onNavigate={(next) => handleNavigate(next)}
-            onOpenModal={handleOpenModal}
-          />
-        )}
-        {route === '/locality-insights' && (
-          <LocalitiesPage onNavigate={handleNavigate} />
-        )}
-        {route === '/blogs' && (
-          <BlogsPage
-            activeSlug={activeBlogSlug}
-            onSelectBlog={handleSelectBlog}
-            onNavigate={(next) => handleNavigate(next)}
-            onOpenModal={handleOpenModal}
-          />
-        )}
-        {route === '/faq' && (
-          <FaqPage onNavigate={(next) => handleNavigate(next)} />
-        )}
-        {route === '/about' && <AboutPage />}
-        {route === '/contact' && <ContactPage />}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={route + (activeBlogSlug || '')}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.28, ease: 'easeInOut' }}
+          >
+            {route === '/' && (
+              <HomePage
+                onNavigate={handleNavigate}
+                onOpenModal={handleOpenModal}
+                onOpenBlog={(slug) => handleSelectBlog(slug)}
+              />
+            )}
+            {route === '/buy' && (
+              <BuyPage
+                initialLocality={localityFilter || 'All'}
+                initialType={typeFilter || 'All'}
+                initialQuery={searchQuery}
+                shortlist={shortlist}
+                compareIds={compareIds}
+                onToggleShortlist={handleToggleShortlist}
+                onToggleCompare={handleToggleCompare}
+                onOpenDossier={setActiveDossier}
+                onOpenModal={handleOpenModal}
+                onNavigate={(next) => handleNavigate(next)}
+              />
+            )}
+            {route === '/rent' && (
+              <RentPage
+                initialLocality={localityFilter}
+                shortlist={shortlist}
+                compareIds={compareIds}
+                onToggleShortlist={handleToggleShortlist}
+                onToggleCompare={handleToggleCompare}
+                onOpenDossier={setActiveDossier}
+                onOpenModal={handleOpenModal}
+              />
+            )}
+            {route === '/portfolio' && (
+              <PortfolioPage
+                initialCategory={typeFilter}
+                shortlist={shortlist}
+                compareIds={compareIds}
+                onToggleShortlist={handleToggleShortlist}
+                onToggleCompare={handleToggleCompare}
+                onOpenDossier={setActiveDossier}
+                onOpenModal={handleOpenModal}
+              />
+            )}
+            {route === '/buying-guide' && (
+              <BuyingGuidePage
+                onNavigate={(next) => handleNavigate(next)}
+                onOpenModal={handleOpenModal}
+              />
+            )}
+            {route === '/locality-insights' && (
+              <LocalitiesPage onNavigate={handleNavigate} />
+            )}
+            {route === '/blogs' && (
+              <BlogsPage
+                activeSlug={activeBlogSlug}
+                onSelectBlog={handleSelectBlog}
+                onNavigate={(next) => handleNavigate(next)}
+                onOpenModal={handleOpenModal}
+              />
+            )}
+            {route === '/faq' && (
+              <FaqPage onNavigate={(next) => handleNavigate(next)} />
+            )}
+            {route === '/about' && <AboutPage />}
+            {route === '/contact' && <ContactPage />}
+          </motion.div>
+        </AnimatePresence>
       </main>
+
+      <ScrollToTopButton />
 
       <Footer onNavigate={handleNavigate} onOpenModal={handleOpenModal} />
 

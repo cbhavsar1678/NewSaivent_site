@@ -17,6 +17,7 @@ import {
   RENT_FAQS,
   buildWhatsAppUrl,
 } from '../data/portalData';
+import { HeroBanner } from '../components/HeroBanner';
 
 interface FaqPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -128,21 +129,14 @@ export function FaqPage({ onNavigate }: FaqPageProps) {
   };
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 pb-20">
-      {/* Hero */}
-      <section className="pt-14 pb-10 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-          Help &amp; Advisory Knowledge Base
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-stone-900 leading-[1.12] mb-5 text-balance">
-          Frequently Asked Questions on Gandhinagar &amp; GIFT City Real Estate
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed">
-          Verified answers covering GujRERA project checks, Gujarat stamp duty
-          and Jantri valuation, NA/TP land records, GIFT City corporate leasing,
-          NRI documentation, and visiting our Kudasan advisory office.
-        </p>
-      </section>
+    <div>
+      <HeroBanner
+        badge="Help & Advisory Knowledge Base"
+        title="Frequently Asked Questions on Gandhinagar & GIFT City Real Estate"
+        subtitle="Verified answers covering GujRERA project checks, Gujarat stamp duty and Jantri valuation, NA/TP land records, GIFT City corporate leasing, NRI documentation, and visiting our Kudasan advisory office."
+      />
+
+      <div className="max-w-[1200px] mx-auto px-6 pt-10 pb-20">
 
       {/* Search & Category Filter Console */}
       <section
@@ -341,6 +335,7 @@ export function FaqPage({ onNavigate }: FaqPageProps) {
           </button>
         </div>
       </section>
+      </div>
     </div>
   );
 }

@@ -22,6 +22,7 @@ import {
 } from '../data/portalData';
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { GujaratCalculator } from '../components/GujaratCalculator';
+import { HeroBanner } from '../components/HeroBanner';
 
 interface BuyPageProps {
   initialLocality?: string;
@@ -104,24 +105,15 @@ export function BuyPage({
   };
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6">
-      {/* Hero (Verbatim from saiven_realty_buy_page.html) */}
-      <section className="pt-14 pb-10 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-          Gandhinagar · GIFT City · Ahmedabad Corridor
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-stone-900 leading-[1.12] mb-5">
-          Buy Homes, Villas &amp; Plots in Gandhinagar &amp; GIFT City
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed">
-          Compare residential flats (3 and 4 BHK), villas and penthouses,
-          residential plots, and GIFT City or corridor options with Saiven
-          Realty. Use the filters below to explore sample purchase profiles and
-          shortlist options for a visit.
-        </p>
-      </section>
+    <div>
+      <HeroBanner
+        badge="Gandhinagar · GIFT City · Ahmedabad Corridor"
+        title="Buy Homes, Villas & Plots in Gandhinagar & GIFT City"
+        subtitle="Compare residential flats (3 and 4 BHK), villas and penthouses, residential plots, and GIFT City or corridor options with Saiven Realty. Use the filters below to explore sample purchase profiles and shortlist options for a visit."
+      />
 
-      {/* Interactive Filter Console */}
+      <div className="max-w-[1200px] mx-auto px-6 pt-10 pb-20">
+        {/* Interactive Filter Console */}
       <section
         aria-label="Buy Property Filters"
         className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-7 shadow-sm mb-12"
@@ -689,6 +681,7 @@ export function BuyPage({
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

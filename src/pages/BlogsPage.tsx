@@ -11,6 +11,7 @@ import {
 import type { BlogPost, ModalMode, PageRoute } from '../types';
 import { BLOG_POSTS, buildWhatsAppUrl } from '../data/portalData';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { HeroBanner } from '../components/HeroBanner';
 
 interface BlogsPageProps {
   activeSlug: string | null;
@@ -299,21 +300,14 @@ export function BlogsPage({
   const featuredPost = BLOG_POSTS[0];
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 pb-20">
-      {/* Hero */}
-      <section className="pt-14 pb-10 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-          Saiven Realty Advisory Journal
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-stone-900 leading-[1.12] mb-5 text-balance">
-          Gandhinagar &amp; GIFT City Real Estate Guides &amp; Blogs
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed">
-          Practical buyer due diligence, Gujarat stamp duty and Jantri
-          breakdowns, micro-market comparisons, corporate leasing checklists,
-          and NRI advisory notes from our Kudasan desk.
-        </p>
-      </section>
+    <div>
+      <HeroBanner
+        badge="Saiven Realty Advisory Journal"
+        title="Gandhinagar & GIFT City Real Estate Guides & Blogs"
+        subtitle="Practical buyer due diligence, Gujarat stamp duty and Jantri breakdowns, micro-market comparisons, corporate leasing checklists, and NRI advisory notes from our Kudasan desk."
+      />
+
+      <div className="max-w-[1200px] mx-auto px-6 pt-10 pb-20">
 
       {/* Featured Article Split */}
       {selectedCategory === 'All' && !query.trim() && (
@@ -536,6 +530,7 @@ export function BlogsPage({
           </a>
         </div>
       </section>
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   buildWhatsAppUrl,
 } from '../data/portalData';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { HeroBanner } from '../components/HeroBanner';
 
 const TRANSIT_LINKS = [
   {
@@ -57,19 +58,14 @@ export function ContactPage() {
   };
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6">
-      {/* Hero */}
-      <section className="pt-14 pb-10 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-          Connect With Our Advisors
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-stone-900 leading-[1.12] mb-5">
-          Contact Saiven Realty in Kudasan, Gandhinagar
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed">
-          Whether you are seeking a luxury home, leasing commercial space in GIFT City, or require due diligence on a residential land parcel, our advisory team is ready to assist you.
-        </p>
-      </section>
+    <div>
+      <HeroBanner
+        badge="Connect With Our Advisors"
+        title="Contact Saiven Realty in Kudasan, Gandhinagar"
+        subtitle="Whether you are seeking a luxury home, leasing commercial space in GIFT City, or require due diligence on a residential land parcel, our advisory team is ready to assist you."
+      />
+
+      <div className="max-w-[1200px] mx-auto px-6 pt-10 pb-20">
 
       {/* Main Contact Grid (Info Cards + Form) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-16">
@@ -360,6 +356,7 @@ export function ContactPage() {
         subtitle="Clear details regarding appointments, physical site inspections, and remote client onboarding."
         items={CONTACT_FAQS}
       />
+      </div>
     </div>
   );
 }

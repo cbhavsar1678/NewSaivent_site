@@ -15,6 +15,7 @@ import {
 import { ImageWithFallback } from '../components/ImageWithFallback';
 import { GallerySection } from '../components/GallerySection';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { HeroBanner } from '../components/HeroBanner';
 
 interface PortfolioPageProps {
   initialCategory?: string;
@@ -70,21 +71,15 @@ export function PortfolioPage({
       : PORTFOLIO_PROJECTS.filter((p) => p.category === activeCategory);
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6">
-      {/* Hero */}
-      <section className="pt-14 pb-10 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-          Curated Developments &amp; Estates
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-stone-900 leading-[1.12] mb-5">
-          Real Estate Portfolio &amp; Landmark Projects
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed">
-          Explore our track record of architectural excellence, signature residential communities, Grade-A commercial workspaces, and prime residential land parcels across Gandhinagar and GIFT City.
-        </p>
-      </section>
+    <div>
+      <HeroBanner
+        badge="Curated Developments & Estates"
+        title="Real Estate Portfolio & Landmark Projects"
+        subtitle="Explore our track record of architectural excellence, signature residential communities, Grade-A commercial workspaces, and prime residential land parcels across Gandhinagar and GIFT City."
+      />
 
-      {/* Stats Ribbon */}
+      <div className="max-w-[1200px] mx-auto px-6 pt-10 pb-20">
+        {/* Stats Ribbon */}
       <section
         aria-label="Saiven Realty Track Record"
         className="grid grid-cols-2 lg:grid-cols-4 gap-5 p-6 bg-white border border-stone-200 rounded-2xl shadow-xs mb-12 text-center"
@@ -275,6 +270,7 @@ export function PortfolioPage({
         subtitle="Clear answers regarding project verification, developer credentials, and acquisition advisory."
         items={PORTFOLIO_FAQS}
       />
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { ABOUT_FAQS, COMPANY_INFO } from '../data/portalData';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { HeroBanner } from '../components/HeroBanner';
 
 const CORE_PILLARS = [
   {
@@ -22,19 +23,14 @@ const CORE_PILLARS = [
 
 export function AboutPage() {
   return (
-    <div className="max-w-[1100px] mx-auto px-6">
-      {/* Hero */}
-      <section className="pt-14 pb-12 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] uppercase text-amber-800 mb-3">
-          Established {COMPANY_INFO.founded} · Gandhinagar
-        </p>
-        <h1 className="font-serif-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-stone-900 leading-[1.12] mb-5">
-          Boutique Real Estate Advisory &amp; Property Consultancy
-        </h1>
-        <p className="text-sm sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed">
-          Operating from Kudasan, Saiven Realty advises home seekers, multinational corporate tenants, and institutional investors across Gandhinagar, GIFT City, and the high-growth Ahmedabad corridor.
-        </p>
-      </section>
+    <div>
+      <HeroBanner
+        badge={`Established ${COMPANY_INFO.founded} · Gandhinagar`}
+        title="Boutique Real Estate Advisory & Property Consultancy"
+        subtitle="Operating from Kudasan, Saiven Realty advises home seekers, multinational corporate tenants, and institutional investors across Gandhinagar, GIFT City, and the high-growth Ahmedabad corridor."
+      />
+
+      <div className="max-w-[1100px] mx-auto px-6 pt-10 pb-20">
 
       {/* Narrative Section */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
@@ -175,6 +171,7 @@ export function AboutPage() {
         subtitle="Clear answers regarding our background, business model, and advisory process."
         items={ABOUT_FAQS}
       />
+      </div>
     </div>
   );
 }
